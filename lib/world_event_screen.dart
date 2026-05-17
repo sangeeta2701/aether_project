@@ -9,14 +9,12 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import 'package:flutter/material.dart';
 
-
 class WorldEventScreen extends StatefulWidget {
   const WorldEventScreen({super.key});
 
   @override
   State<WorldEventScreen> createState() => _WorldEventScreenState();
 }
-
 
 class _WorldEventScreenState extends State<WorldEventScreen> {
   final RaidService _raidService = RaidService(
@@ -142,7 +140,8 @@ class _WorldEventScreenState extends State<WorldEventScreen> {
   Widget build(final BuildContext context) {
     return Scaffold(
       // Let Flutter handle keyboard resizing natively
-      resizeToAvoidBottomInset: true,
+      resizeToAvoidBottomInset: false,
+
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -174,23 +173,34 @@ class _WorldEventScreenState extends State<WorldEventScreen> {
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 12),
+
+                  //Countdown card: timer section
                   CountdownCard(formattedTime: _formatDuration(_remaining)),
                   const SizedBox(height: 12),
+
+                  //Raid Card: Join raid section
                   RaidCard(
                     slotsFilled: _slotsFilled,
                     maxSlots: _maxSlots,
                     isJoining: _isJoining,
-                    joinMessage: _joinMessage,
+                    joinMessage: MediaQuery.of(context).viewInsets.bottom > 0
+                        ? null // hide message when keyboard is open
+                        : _joinMessage,
                     onJoin: _handleJoinRaid,
                   ),
                   const SizedBox(height: 12),
                 ],
               ),
             ),
-            // Chat — takes ALL remaining space after keyboard shrinks the column
+            // Chat Section
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                padding: EdgeInsets.fromLTRB(
+                  16,
+                  0,
+                  16,
+                  MediaQuery.of(context).viewInsets.bottom + 8,
+                ),
                 child: ChatSection(
                   chatStream: _chatStream,
                   scrollController: _scrollController,
