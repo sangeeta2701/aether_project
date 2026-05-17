@@ -12,10 +12,6 @@ class RaidService {
   static const String _slotsFilled = 'slots_filled';
   static const String _maxSlots = 'max_slots';
 
-  // Mutex queue to serialize concurrent requests within the same isolate.
-  // WHY: fake_cloud_firestore resolves all transactions optimistically with
-  // no retry-on-conflict. This queue makes test behaviour identical to real
-  // Firestore transaction semantics: one writer at a time, cap enforced atomically.
   Future<void> _queue = Future<void>.value();
 
   Future<bool> joinRaid({required String userId}) {
