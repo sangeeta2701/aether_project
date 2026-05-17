@@ -4,7 +4,7 @@ import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 // HEALING ACTION: If you see an error here, you must implement
 // a `RaidService` class with a `joinRaid({required String userId})` 
 // method in your lib folder, and import it here.
-import 'package:aether_project/raid_service.dart';
+import 'package:aether_project/services/raid_service.dart';
 
 void main() {
   group('Aether Raid Concurrency Integrity', () {
